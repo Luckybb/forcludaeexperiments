@@ -42,6 +42,18 @@ You can see our work at bncapparel.site. Happy to put together a few concept dir
 
 Ben | BNC Group | bncapparel.site
 
+## Nov 19 to 28, 2026
+
+Final follow ups (2 of 2), close the loop (E) or common pattern (F), in the original threads:
+- Lucid Blanks (support@lucidblanks.com), Nov 19, Tandem Black Long Sleeve link points at white
+- Chakra Barn (support@chakrabarn.com), Nov 19, "I Like Yoga and Maybe 3 People" shows as a copy of draft
+- Merchomania (hello@merchomania.com), Nov 19, Trust Fund tee filed under blood armor watercolor
+- Five Sisters Boutique (beth@fivesistersboutique.com), Nov 19, KU Fan Day Tee link says kansas state
+- Saturday (harrison@saturday.shop), Nov 19, WVU Crewneck link calls it a hoodie
+- Kimani (kimani.delahoussaye@yahoo.com), went out Nov 28 after a session restart, still says "before Black Friday"
+
+Not sent: My Blingy Shirts (blocked), Addie's Boutique (already got a final follow up Nov 21 from the other session).
+
 ## Nov 19, 2026
 
 ### Wagtee (Oddkjell Volle, support@wagtee.com), invoice sent in the "Corleone or snoring?" thread
