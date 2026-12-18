@@ -27,7 +27,7 @@
 
   /* ---------- Statement: words light up with scroll ---------- */
   const st = $('[data-words]');
-  const highlight = ['creative', 'problem.', 'fresh,', 'tested.'];
+  const highlight = (st?.dataset.hl || 'creative|problem.|fresh,|tested.').split('|');
   if (st) {
     st.innerHTML = st.textContent.trim().split(/\s+/).map(w =>
       `<span class="w${highlight.includes(w) ? ' hl' : ''}">${w}</span>`).join(' ');
