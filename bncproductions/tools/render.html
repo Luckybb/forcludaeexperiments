@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Still renderer (dev tool, not linked)</title>
+<meta name="robots" content="noindex" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { makeEnv, makeProduct, fontsReady } from '../products.js';
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1200, H = +q.get('h') || 1500;
+const bg = '#' + (q.get('bg') || 'f2c14e');
+await fontsReady();
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H);
+r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = +(q.get('exp') || 1);
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(bg);
+scene.environment = makeEnv(r);
+const cam = new THREE.PerspectiveCamera(24, W / H, 0.1, 100);
+cam.position.set(0, 0.55, 8.2); cam.lookAt(0, 0.15, 0);
+// seamless backdrop: floor that curves into the wall
+const sweepShape = new THREE.Shape();
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: +(q.get('sh') || 0.28) }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+const key = new THREE.DirectionalLight(0xffffff, 1.6);
+key.position.set(-3, 6, 4); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.03;
+Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 20 });
+scene.add(key, new THREE.AmbientLight(0xffffff, 0.15));
+const name = q.get('p') || 'serum';
+const prod = makeProduct(name);
+const g = prod.group;
+const sc = +(q.get('s') || 1.55);
+g.scale.setScalar(sc);
+const lie = q.get('lie') === '1';
+const box = new THREE.Box3();
+g.rotation.set(+(q.get('rx') || 0), +(q.get('ry') || 0.35), +(q.get('rz') || 0));
+g.traverse(o => { if (o.isMesh) { o.castShadow = true; } });
+scene.add(g);
+g.updateMatrixWorld(true); box.setFromObject(g);
+floor.position.y = box.min.y - 0.001;
+scene.add(floor);
+if (q.get('acc') !== '0') {
+  for (const a of prod.accents) {
+    const m = a.mesh; m.scale.setScalar(a.s * sc * 0.85); m.rotation.set(...a.rot);
+    const spr = +(q.get('sp') || 1); m.position.set(a.off[0] * sc * 0.55 * spr, a.off[1] * sc * 0.55 + 0.3, a.off[2] * 0.5); m.castShadow = true; scene.add(m);
+  }
+}
+cam.lookAt(0, (box.min.y + box.max.y) / 2 + 0.05, 0);
+r.render(scene, cam);
+window.__done = true;
+</script>
+</body>
+</html>
