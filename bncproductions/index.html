@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="modulepreload" href="vendor/three.module.min.js" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -117,56 +118,89 @@
   </div>
 
   <main id="top">
-    <!-- HERO -->
-    <section class="hero" aria-label="Intro">
-      <canvas class="hero__shader" id="shader" aria-hidden="true"></canvas>
-      <div class="hero__vignette" aria-hidden="true"></div>
-
-      <div class="hero__inner">
-        <p class="eyebrow reveal-up"><span class="dot"></span> AI speed, human art direction</p>
-        <h1 class="hero__title" data-split>
-          Creative production for brands that <em>want to scale.</em>
-        </h1>
-        <p class="hero__sub reveal-up" style="--d:.5s">From product photography to performance ads, we help ecommerce brands create, test and launch fresh content faster, with AI production and real art direction on every frame.</p>
-        <div class="hero__ctas reveal-up" style="--d:.65s">
-          <a class="btn btn--accent magnetic" href="#audit">Get a free creative audit <span class="arr">→</span></a>
-          <a class="btn btn--ghost magnetic" href="#work">Explore our work</a>
-        </div>
+    <!-- 3D STAGE: hero + showcase share one sticky WebGL canvas -->
+    <div class="stage" id="stage">
+      <div class="stage__sticky" aria-hidden="true">
+        <canvas class="stage__canvas" id="three"></canvas>
+        <div class="stage__fallback"><svg><use href="#p-perfume"/></svg></div>
+        <div class="stage__shade"></div>
       </div>
 
-      <!-- floating ad formats -->
-      <div class="hero__float" aria-hidden="true">
-        <div class="fcard fcard--a" data-depth="0.06">
-          <div class="fcard__stage st-ember"><svg><use href="#p-perfume"/></svg></div>
-          <div class="fcard__meta"><span>Meta Reel · 9:16</span><b>Hook v3</b></div>
+      <section class="hero hero--3d" aria-label="Intro">
+        <div class="hero__inner">
+          <p class="eyebrow reveal-up"><span class="dot"></span> AI speed, human art direction</p>
+          <h1 class="hero__title" data-split>Creative production for brands that <em>want to scale.</em></h1>
+          <p class="hero__sub reveal-up" style="--d:.5s">From product photography to performance ads, we help ecommerce brands create, test and launch fresh content faster, with AI production and real art direction on every frame.</p>
+          <div class="hero__ctas reveal-up" style="--d:.65s">
+            <a class="btn btn--accent magnetic" href="#audit">Get a free creative audit <span class="arr">→</span></a>
+            <a class="btn btn--ghost magnetic" href="#showcase">See it in 3D</a>
+          </div>
         </div>
-        <div class="fcard fcard--b" data-depth="0.1">
-          <div class="fcard__stage st-navy"><svg><use href="#p-watch"/></svg></div>
-          <div class="fcard__meta"><span>Feed · 4:5</span><b>Static 12</b></div>
+        <div class="hero__hud reveal-up" style="--d:.9s" aria-hidden="true">
+          <div><span class="mono">Rendering</span><b>Noir Parfum</b></div>
+          <div><span class="mono">Scene</span><b>01 / 04</b></div>
+          <div><span class="mono">Drag</span><b>Move your mouse</b></div>
         </div>
-        <div class="fcard fcard--c" data-depth="0.04">
-          <div class="fcard__stage st-cream"><svg><use href="#p-serum"/></svg></div>
-          <div class="fcard__meta"><span>PDP · 1:1</span><b>Hero shot</b></div>
+        <div class="hero__bottom">
+          <span class="mono">Scroll</span>
+          <span class="scroll-line"><i></i></span>
+          <span class="mono">Ecommerce · Amazon · Shopify</span>
         </div>
-      </div>
+      </section>
 
-      <div class="hero__bottom">
-        <span class="mono">Scroll</span>
-        <span class="scroll-line"><i></i></span>
-        <span class="mono">Ecommerce · Amazon · Shopify</span>
-      </div>
-    </section>
+      <section class="show" id="showcase" aria-labelledby="show-h">
+        <div class="show__intro container">
+          <p class="mono kicker">( One product. Every scene. )</p>
+          <h2 id="show-h" class="h2" data-split>Scroll to <em>restage</em> the product.</h2>
+          <p class="lead reveal-up">This is what we do for your catalog: one product, art directed into every scene your marketing needs. Keep scrolling and watch it change.</p>
+        </div>
+        <div class="show__counter" aria-hidden="true"><span id="showNow">01</span><i>/04</i></div>
+        <article class="show__step container" data-scene="0">
+          <div class="show__card">
+            <span class="tag tag--hot">Lifestyle scene</span>
+            <h3>Noir Parfum</h3>
+            <p>Warm, cinematic light for a fragrance launch. Glass, liquid and label kept true to the real bottle.</p>
+            <ul class="show__specs"><li><b>Use</b> Meta reels, PDP gallery</li><li><b>Ratios</b> 9:16, 4:5, 1:1</li></ul>
+          </div>
+        </article>
+        <article class="show__step container" data-scene="1">
+          <div class="show__card">
+            <span class="tag tag--hot">Campaign shot</span>
+            <h3>Meridian Watch Co.</h3>
+            <p>Cool, premium studio light for a luxury campaign. Every reflection on the gold case checked by hand.</p>
+            <ul class="show__specs"><li><b>Use</b> Paid social, Amazon A+</li><li><b>Ratios</b> 4:5, 16:9</li></ul>
+          </div>
+        </article>
+        <article class="show__step container" data-scene="2">
+          <div class="show__card">
+            <span class="tag tag--hot">Product page hero</span>
+            <h3>Lumi Skincare</h3>
+            <p>Soft, clean daylight that makes a serum feel trustworthy on a product page. Label text stays sharp.</p>
+            <ul class="show__specs"><li><b>Use</b> Shopify PDP, email</li><li><b>Ratios</b> 1:1, 4:5</li></ul>
+          </div>
+        </article>
+        <article class="show__step container" data-scene="3">
+          <div class="show__card">
+            <span class="tag tag--hot">Scroll stopping ad</span>
+            <h3>Fizz Sparkling</h3>
+            <p>Bold color and motion for a summer drop. Built as a batch of hooks you can test against each other.</p>
+            <ul class="show__specs"><li><b>Use</b> TikTok, Meta stories</li><li><b>Ratios</b> 9:16</li></ul>
+          </div>
+        </article>
+        <p class="show__note container">Concept renders made in code for this site. Your products get the same treatment from your own photos.</p>
+      </section>
+    </div>
 
-    <!-- MARQUEE -->
-    <section class="marquee" aria-label="Industries we serve">
-      <div class="marquee__track">
-        <div class="marquee__row">
-          <span>Beauty &amp; skincare</span><i>✦</i><span>Watches &amp; jewelry</span><i>✦</i><span>Health &amp; wellness</span><i>✦</i><span>Consumer electronics</span><i>✦</i><span>Home &amp; lifestyle</span><i>✦</i><span>Food &amp; beverage</span><i>✦</i>
-        </div>
-        <div class="marquee__row" aria-hidden="true">
-          <span>Beauty &amp; skincare</span><i>✦</i><span>Watches &amp; jewelry</span><i>✦</i><span>Health &amp; wellness</span><i>✦</i><span>Consumer electronics</span><i>✦</i><span>Home &amp; lifestyle</span><i>✦</i><span>Food &amp; beverage</span><i>✦</i>
-        </div>
-      </div>
+    <!-- MARQUEE: two crossing bands -->
+    <section class="bands" aria-label="Industries we serve">
+      <div class="band band--a"><div class="band__track">
+        <div class="band__row"><span>Beauty &amp; skincare</span><i>✦</i><span>Watches &amp; jewelry</span><i>✦</i><span>Health &amp; wellness</span><i>✦</i><span>Consumer electronics</span><i>✦</i><span>Home &amp; lifestyle</span><i>✦</i><span>Food &amp; beverage</span><i>✦</i></div>
+        <div class="band__row" aria-hidden="true"><span>Beauty &amp; skincare</span><i>✦</i><span>Watches &amp; jewelry</span><i>✦</i><span>Health &amp; wellness</span><i>✦</i><span>Consumer electronics</span><i>✦</i><span>Home &amp; lifestyle</span><i>✦</i><span>Food &amp; beverage</span><i>✦</i></div>
+      </div></div>
+      <div class="band band--b" aria-hidden="true"><div class="band__track">
+        <div class="band__row"><span>Product photography</span><i>●</i><span>Performance ads</span><i>●</i><span>AI video</span><i>●</i><span>Amazon A+</span><i>●</i><span>Web &amp; CRO</span><i>●</i></div>
+        <div class="band__row"><span>Product photography</span><i>●</i><span>Performance ads</span><i>●</i><span>AI video</span><i>●</i><span>Amazon A+</span><i>●</i><span>Web &amp; CRO</span><i>●</i></div>
+      </div></div>
     </section>
 
     <!-- STATEMENT -->
@@ -517,6 +551,9 @@
     <div class="container footer__bot"><span>© <span id="yr">2026</span> BNC Productions</span><span>Remote studio, working with brands in the US, UK, EU and Australia</span></div>
   </footer>
 
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script src="vendor/lenis.min.js" defer></script>
   <script src="main.js" defer></script>
+  <script type="module" src="three-scene.js"></script>
 </body>
 </html>

@@ -7,6 +7,37 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
+  /* ---------- Smooth scroll (Lenis) ---------- */
+  let lenis = null;
+  if (window.Lenis && !reduce) {
+    lenis = new window.Lenis({ lerp: 0.095, smoothWheel: true, wheelMultiplier: 0.95 });
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute('href').length < 2) return;
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -10, duration: 1.4 }); }
+    });
+  }
+  // 3D fallback if the module never starts (old browser, blocked script)
+  if (document.getElementById('three')) setTimeout(() => { if (!doc.classList.contains('has-3d')) doc.classList.add('no-webgl'); }, 4000);
+
+  /* ---------- 3D tilt on cards ---------- */
+  if (fine && !reduce) {
+    $$('.tile, .plan, .pcard, .inc, .sprint, .fit__col').forEach(el => {
+      el.classList.add('tilt');
+      el.addEventListener('pointermove', e => {
+        if (el.classList.contains('reveal') && !el.classList.contains('in')) return;
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transition = 'transform .15s ease-out, border-color .4s';
+        el.style.transform = `perspective(1100px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg) translateZ(6px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transition = 'transform .7s cubic-bezier(.2,.8,.2,1), border-color .4s'; el.style.transform = ''; });
+    });
+  }
+
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 
   /* ---------- Split headings into lines of words ---------- */
@@ -141,6 +172,11 @@
       const dist = track.scrollWidth - innerWidth + parseFloat(getComputedStyle(track).paddingLeft);
       track.style.transform = `translate3d(${-p * dist}px,0,0)`;
       if (bar) bar.style.width = `${p * 100}%`;
+      $$('.wcard', track).forEach(c => {
+        const r2 = c.getBoundingClientRect();
+        const off = (r2.left + r2.width / 2 - innerWidth / 2) / innerWidth;
+        c.style.transform = `rotateY(${(off * -32).toFixed(2)}deg) translateZ(${(-Math.abs(off) * 160).toFixed(1)}px)`;
+      });
     }
 
     // process
