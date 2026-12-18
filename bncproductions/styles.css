@@ -634,3 +634,14 @@ html.lenis, html.lenis body { height: auto; }
   .hero--3d .hero__sub { font-size: 15.5px; margin: 20px 0 26px; }
   .hero--3d .hero__ctas .btn { height: 50px; }
 }
+
+/* liquid glass hero: lighter left shade, glass fallback */
+.stage__shade { background: linear-gradient(90deg, rgba(7,7,7,.5) 0%, rgba(7,7,7,.12) 42%, transparent 62%), linear-gradient(to bottom, rgba(7,7,7,.3), transparent 16%); }
+.stage__fallback { background: radial-gradient(circle at 68% 50%, rgba(255,210,184,.9) 0, #ff7a3d 12%, #6a1c05 40%, #120503 75%); }
+.stage__fallback::after { content: ""; position: absolute; left: 68%; top: 50%; width: min(34vw, 420px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.75), rgba(255,255,255,.08) 40%, rgba(255,140,90,.15) 70%, rgba(255,255,255,.35));
+  box-shadow: inset 0 0 60px rgba(255,255,255,.25), 0 40px 100px rgba(0,0,0,.35); backdrop-filter: blur(4px); }
+.show__card h3 { font-size: clamp(26px, 2.6vw, 38px); }
+@media (max-width: 860px) {
+  .stage__fallback::after { left: 50%; top: 30%; width: 60vw; }
+}
