@@ -1,6 +1,7 @@
 // Generates the six service pages from the data below.
 // Run: node build-services.mjs   (output is committed, so Netlify needs no build step)
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { writeSitemap } from './sitemap.mjs';
 
 const SITE = 'https://www.bncproductions.com';
 const WA = 'https://wa.me/17473364515';
@@ -201,7 +202,7 @@ const visuals = {
   weeks: `<div class="weeks" aria-hidden="true">${['Week 1', 'Week 2', 'Week 3', 'Week 4'].map((w, i) => `<div class="week"><span>${w}</span><i style="--w:${[60, 85, 45, 75][i]}%"></i></div>`).join('')}</div>`,
 };
 
-const navLinks = `<a href="../#services">Services</a><a href="../#work">Work</a><a href="../#process">Process</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a>`;
+const navLinks = `<a href="../#services">Services</a><a href="../#work">Work</a><a href="../#process">Process</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a><a href="../blog/">Blog</a>`;
 const footerServices = services.map(s => `<a href="../${s.slug}/">${s.nav}</a>`).join('');
 
 function page(s) {
@@ -369,7 +370,7 @@ function page(s) {
       <div><p class="footer__tag">Creative production for brands that want to scale.</p><a class="btn btn--light magnetic" href="#audit">Get a free creative audit</a></div>
       <div class="footer__cols">
         <div><h4>Services</h4>${footerServices}</div>
-        <div><h4>Studio</h4><a href="../#work">Work</a><a href="../#process">Process</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a></div>
+        <div><h4>Studio</h4><a href="../#work">Work</a><a href="../#process">Process</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a><a href="../blog/">Blog</a></div>
         <div><h4>Family</h4><a href="https://www.bncapparel.site/" target="_blank" rel="noopener">BNC Apparel</a><a href="${WA}" target="_blank" rel="noopener">WhatsApp</a></div>
       </div>
     </div>
@@ -387,11 +388,5 @@ for (const s of services) {
   writeFileSync(new URL(`./${s.slug}/index.html`, import.meta.url), page(s));
 }
 
-const today = new Date().toISOString().slice(0, 10);
-writeFileSync(new URL('./sitemap.xml', import.meta.url), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><priority>1.0</priority></url>
-${services.map(s => `  <url><loc>${SITE}/${s.slug}/</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>`).join('\n')}
-</urlset>
-`);
+writeSitemap();
 console.log('Built', services.length, 'service pages');

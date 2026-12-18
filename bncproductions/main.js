@@ -156,6 +156,20 @@
   addEventListener('resize', onScroll);
   onScroll();
 
+  /* ---------- Blog: reading progress + table of contents ---------- */
+  const readBar = $('#readBar'), prose = $('.prose');
+  const tocLinks = $$('.post__toc a');
+  if (readBar && prose) {
+    const upd = () => {
+      const r = prose.getBoundingClientRect();
+      readBar.style.width = `${Math.min(100, Math.max(0, (innerHeight - r.top) / r.height * 100))}%`;
+      let cur = null;
+      tocLinks.forEach(l => { const h = document.getElementById(l.hash.slice(1)); if (h && h.getBoundingClientRect().top < 160) cur = l; });
+      tocLinks.forEach(l => l.classList.toggle('on', l === cur));
+    };
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
+
   /* ---------- Audit form (Netlify Forms, AJAX) ---------- */
   const form = $('#auditForm');
   form?.addEventListener('submit', async e => {
