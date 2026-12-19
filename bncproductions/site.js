@@ -4,48 +4,6 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* ---------- wordmark fit: cap height and edge to edge ink ---------- */
-  var word = $('.word');
-  var mc = document.createElement('canvas').getContext('2d');
-  function fitWord() {
-    if (!word) return;
-    var spans = $$('span', word);
-    var VW = root.clientWidth;
-    var portrait = VW <= 819 && innerWidth / innerHeight <= 1;
-    var u = portrait ? VW / 390 : VW / 1440;
-    var x0 = portrait ? 16 : 45 * u, x1 = portrait ? VW - 16 : 1403 * u;
-    var capH = portrait ? (VW - 32) * 364 / 1360 : 364 * u;
-    var capTop = portrait ? 70 : 79 * u;
-    var gap = (portrait ? 7 : 24) * (portrait ? VW / 390 : u);
-    mc.font = '400 100px Anton';
-    var text = spans.map(function (s) { return s.textContent; }).join('');
-    var capR = mc.measureText('H').actualBoundingBoxAscent / 100 || 0.73;
-    var mw = mc.measureText(text);
-    var asc = (mw.fontBoundingBoxAscent || 117) / 100, desc = (mw.fontBoundingBoxDescent || 33) / 100;
-    var F = capH / capR;
-    var half = (F - (asc + desc) * F) / 2;
-    var offset = half + asc * F - capR * F;
-    word.style.fontSize = F + 'px';
-    word.style.top = (capTop - offset) + 'px';
-    var ink = spans.map(function (s) {
-      var m = mc.measureText(s.textContent);
-      return { start: -m.actualBoundingBoxLeft * F / 100, w: (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) * F / 100 };
-    });
-    var sum = ink.reduce(function (a, b) { return a + b.w; }, 0);
-    var k = (x1 - x0 - gap * (spans.length - 1)) / sum;
-    var x = x0;
-    spans.forEach(function (s, i) {
-      s.style.left = (x - ink[i].start * k) + 'px';
-      s.style.transform = 'scaleX(' + k + ')';
-      x += ink[i].w * k + gap;
-    });
-    if (portrait) root.style.setProperty('--covers-top', (capTop + 0.82 * capH) + 'px');
-    else root.style.removeProperty('--covers-top');
-  }
-  fitWord();
-  if (document.fonts && document.fonts.load) document.fonts.load('100px Anton').then(fitWord, fitWord);
-  addEventListener('resize', fitWord);
-
   /* ---------- smooth scroll ---------- */
   var lenis = null;
   function startLenis() {
@@ -65,6 +23,35 @@
       if (lenis) lenis.scrollTo(el, { offset: 0 }); else el.scrollIntoView({ behavior: 'smooth' });
     });
   });
+
+  /* ---------- nav state ---------- */
+  var nav = $('#nav'), lastY = 0;
+  if (nav) addEventListener('scroll', function () {
+    var y = scrollY;
+    nav.classList.toggle('scrolled', y > 40);
+    nav.classList.toggle('hide', y > lastY && y > 500);
+    lastY = y;
+  }, { passive: true });
+
+  /* ---------- creations slider: arrows and drag ---------- */
+  var tr = $('#worksTrack');
+  if (tr) {
+    var step = function () { var c = $('.case', tr); return c ? c.getBoundingClientRect().width + 22 : 400; };
+    var pv = $('#prevW'), nx = $('#nextW');
+    if (pv) pv.addEventListener('click', function () { tr.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    if (nx) nx.addEventListener('click', function () { tr.scrollBy({ left: step(), behavior: 'smooth' }); });
+    var down = false, sx = 0, sl = 0, moved = false;
+    tr.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = tr.scrollLeft; });
+    addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx;
+      if (Math.abs(dx) > 5) { moved = true; tr.classList.add('drag'); }
+      tr.scrollLeft = sl - dx;
+    });
+    addEventListener('pointerup', function () { if (!down) return; down = false; tr.classList.remove('drag'); });
+    tr.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+    tr.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  }
 
   /* ---------- reveals ---------- */
   var io = new IntersectionObserver(function (es) {

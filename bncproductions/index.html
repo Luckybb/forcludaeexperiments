@@ -18,7 +18,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 46 46%27%3E%3Cpath fill=%27%23ff8f5a%27 d=%27M23 0C24.6 13.8 32.2 21.4 46 23 32.2 24.6 24.6 32.2 23 46 21.4 32.2 13.8 24.6 0 23 13.8 21.4 21.4 13.8 23 0Z%27/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Archivo:wght@600&family=Newsreader:wght@500&family=Anton&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
   <link rel="modulepreload" href="vendor/three.module.min.js" />
   <script type="application/ld+json">
@@ -39,7 +39,6 @@
     ]
   }
   </script>
-  <script src="loader.js"></script>
 </head>
 <body class="home">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -48,69 +47,94 @@
   </svg>
 
   <main>
+    <header class="nav" id="nav">
+      <a class="nav__logo" href="./" aria-label="BNC Productions home"><svg><use href="#spark" /></svg><span>BNC<br />PRODUCTIONS</span></a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="blog/">Blog</a>
+      </nav>
+      <a class="dotlink nav__cta" href="#audit"><i></i>Free audit</a>
+    </header>
+
     <!-- HERO -->
     <section class="hero" id="top" aria-labelledby="hero-h">
-      <a class="hero__logo" href="./" aria-label="BNC Productions home"><svg><use href="#spark" /></svg><span>BNC Productions</span></a>
-      <nav class="hero__nav" aria-label="Main">
-        <a href="#reel">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#audit" class="hero__cta">Free audit</a>
-      </nav>
-      <h1 class="word" id="hero-h" aria-label="BNC Productions, creative production for brands that want to scale">
-        <span aria-hidden="true">B</span><span aria-hidden="true">N</span><span aria-hidden="true">C</span><span aria-hidden="true">/</span><span aria-hidden="true">A</span><span aria-hidden="true">I</span>
-      </h1>
-      <p class="hero__tag">Creative production for ecommerce brands that want to scale. <em>AI speed, human art direction.</em></p>
-      <div class="covers">
-        <div class="cover cover--glow" role="img" aria-label="GLOW cover: an amber serum bottle on a sun yellow backdrop">
-          <b class="cover__title">GLOW</b><span class="cover__issue">ISSUE 01 · SKINCARE</span>
-          <p class="cover__lines">SCENES<br />THAT<br />SELL</p>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <canvas id="hero3d" aria-hidden="true"></canvas>
+      <img class="hero__still" src="assets/work/serum-sun.jpg" alt="" aria-hidden="true" />
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="kicker"><span>Creative studio</span><b>#01</b><i></i></p>
+          <h1 id="hero-h">Creative production for brands that want to <span class="soft">scale.</span></h1>
+          <p class="hero__sub">AI product photography, ad creatives and video for ecommerce brands. AI speed, a human eye on every frame.</p>
+          <div class="hero__ctas">
+            <a class="dotlink dotlink--solid" href="#audit"><i></i>Get a free creative audit</a>
+            <a class="dotlink" href="#work"><i></i>Explore our work</a>
+          </div>
         </div>
-        <div class="cover cover--noir" role="img" aria-label="NOIR cover: a dark perfume bottle with gold orbs">
-          <b class="cover__title">NOIR</b><span class="cover__issue">ISSUE 03 · FRAGRANCE</span>
-          <p class="cover__lines">LAUNCH<br />WITHOUT<br />A SHOOT</p>
-        </div>
-        <div class="cover cover--fizz" role="img" aria-label="FIZZ cover: a red sparkling drink can with ice and orange">
-          <b class="cover__title">FIZZ</b><span class="cover__issue">ISSUE 02 · BEVERAGE</span>
-          <p class="cover__lines">ADS<br />THAT STOP<br />THE SCROLL</p>
+        <div class="hero__label" aria-hidden="true">
+          <span id="heroCat">Skincare</span>
+          <div class="hero__dots"><b class="on"></b><b></b><b></b></div>
         </div>
       </div>
-      <p class="hero__note">Covers and products are concept renders made in house.</p>
+      <p class="hero__note">3D concept render, made in house</p>
     </section>
 
-    <!-- WORK RIBBON -->
-    <div class="reel" id="reel">
-      <section class="reel__stage" id="reelStage" aria-labelledby="reel-h">
-        <h2 id="reel-h" aria-label="Crafted to convert">
-          <div class="hl" id="l1" aria-hidden="true"><span>CRAFTED TO</span></div>
-          <div class="hl" id="l2" aria-hidden="true"><span>CONVERT</span></div>
-        </h2>
-        <div id="cap">Product photos, ads and video made for the scroll.</div>
-        <div id="glow"></div>
-        <div id="cross"><i>+</i></div>
-        <div id="rule"></div>
-        <canvas id="reelgl" aria-hidden="true"></canvas>
-        <a id="hint" href="#audit">START A PROJECT &nbsp;→</a>
-        <div class="reel__bot">
-          <p>Concept work made in house to show what we produce by category. Client work is labelled as such.</p>
-          <div class="mid">PHOTO<s>/</s>ADS<s>/</s>VIDEO<s>/</s>AMAZON</div>
-          <a class="r" href="#audit">GET A FREE AUDIT</a>
+    <!-- CREATIONS -->
+    <section class="works" id="work" aria-labelledby="work-h">
+      <div class="wrap works__head">
+        <div>
+          <p class="kicker"><span>Portfolio</span><b>#02</b><i></i></p>
+          <h2 id="work-h" class="title">Creations</h2>
         </div>
-        <div class="reel__fallback">
-          <img src="assets/reel/serum-sun.jpg" alt="Lumi serum concept ad" loading="lazy" /><img src="assets/reel/can-tomato.jpg" alt="Fizz can concept ad" loading="lazy" /><img src="assets/reel/perfume-ink.jpg" alt="Noir perfume concept ad" loading="lazy" />
-          <img src="assets/reel/serum-sage.jpg" alt="Lumi serum Amazon concept" loading="lazy" /><img src="assets/reel/can-navy.jpg" alt="Fizz can concept" loading="lazy" /><img src="assets/reel/perfume-blush.jpg" alt="Noir perfume carousel concept" loading="lazy" />
+        <div class="works__nav">
+          <p>Concept pieces made in house to show what we produce by category. Client work is labelled as such.</p>
+          <div><button class="arrow" id="prevW" aria-label="Previous">←</button><button class="arrow" id="nextW" aria-label="Next">→</button></div>
         </div>
-        <div id="name"></div>
-      </section>
-    </div>
-
-    <!-- PROOF -->
-    <section class="proof wrap" id="work" aria-labelledby="proof-h">
-      <div class="proof__case">
-        <span class="chip chip--live">Client work</span>
-        <h2 id="proof-h"><b>Dream in Defiance</b></h2>
-        <p>Full launch creative, store and ads for a creator brand with a 300K subscriber audience.</p>
       </div>
-      <p class="proof__big">Most brands don't have a traffic problem. They have a <em>creative</em> problem: tired ads, flat product pages and the same three photos everywhere.</p>
+      <div class="works__track" id="worksTrack">
+        <a class="case" href="ai-product-photography/">
+          <div class="case__img"><img src="assets/work/serum-sun.jpg" alt="Amber serum bottle on a sun yellow set" loading="lazy" /></div>
+          <div class="case__info"><p class="kicker"><span>Creation</span><b>#01</b></p><h3>Skincare</h3><span class="dotlink"><i></i>View case</span></div>
+        </a>
+        <a class="case" href="performance-ad-creatives/">
+          <div class="case__img"><img src="assets/work/can-tomato.jpg" alt="Red sparkling drink can with ice and orange" loading="lazy" /></div>
+          <div class="case__info"><p class="kicker"><span>Creation</span><b>#02</b></p><h3>Beverage</h3><span class="dotlink"><i></i>View case</span></div>
+        </a>
+        <a class="case" href="ai-video-commercials/">
+          <div class="case__img"><img src="assets/work/perfume-ink.jpg" alt="Dark perfume bottle with gold orbs" loading="lazy" /></div>
+          <div class="case__info"><p class="kicker"><span>Creation</span><b>#03</b></p><h3>Fragrance</h3><span class="dotlink"><i></i>View case</span></div>
+        </a>
+        <a class="case case--client" href="#audit">
+          <div class="case__img case__img--client"><b>300K</b><span>subscriber creator brand</span></div>
+          <div class="case__info"><p class="kicker"><span>Client work</span><b>#04</b></p><h3>Dream in Defiance</h3><span class="dotlink"><i></i>Launch creative, store &amp; ads</span></div>
+        </a>
+        <a class="case" href="amazon-a-plus-content/">
+          <div class="case__img"><img src="assets/work/serum-sage.jpg" alt="Serum bottle on a sage backdrop" loading="lazy" /></div>
+          <div class="case__info"><p class="kicker"><span>Creation</span><b>#05</b></p><h3>Amazon A+</h3><span class="dotlink"><i></i>View case</span></div>
+        </a>
+        <a class="case" href="ecommerce-website-cro/">
+          <div class="case__img"><img src="assets/work/perfume-blush.jpg" alt="Pink perfume bottle on a blush set" loading="lazy" /></div>
+          <div class="case__info"><p class="kicker"><span>Creation</span><b>#06</b></p><h3>Launch</h3><span class="dotlink"><i></i>View case</span></div>
+        </a>
+      </div>
     </section>
 
+    <!-- BRAND BAND -->
+    <section class="band" aria-hidden="true">
+      <div class="band__track">
+        <span>THE <b>BRAND.</b></span><span>THE <b>BRAND.</b></span><span>THE <b>BRAND.</b></span><span>THE <b>BRAND.</b></span>
+        <span>THE <b>BRAND.</b></span><span>THE <b>BRAND.</b></span><span>THE <b>BRAND.</b></span><span>THE <b>BRAND.</b></span>
+      </div>
+    </section>
+
+    <!-- STATEMENT -->
+    <section class="statement wrap" aria-label="Why it matters">
+      <p class="statement__big reveal">Most brands don't have a traffic problem. They have a <span class="soft">creative problem:</span> tired ads, flat product pages and the same three photos everywhere.</p>
+      <div class="facts">
+        <div class="fact reveal"><b>72h</b><span>or less, typical turnaround on new ad batches</span></div>
+        <div class="fact reveal"><b>100%</b><span>human checked, labels and colors true to your product</span></div>
+        <div class="fact reveal"><b>0</b><span>annual contracts, plans are month to month</span></div>
+      </div>
+    </section>
     <!-- SERVICES -->
     <section class="services" id="services" aria-labelledby="svc-h">
       <div class="wrap">
@@ -208,7 +232,7 @@
       <div class="wrap audit__grid">
         <div class="audit__copy">
           <p class="eyebrow">Free creative audit</p>
-          <h2 id="audit-h" class="mega">Let's see what's holding you back.</h2>
+          <h2 id="audit-h" class="mega">Say hello and let's start the productive work.</h2>
           <p>Send your store or Amazon link. Within 48 hours you'll get a short video walkthrough with the 3 to 5 changes we'd make first to your ads, product pages or listings.</p>
           <ul class="ticks"><li>Personal review, not an automated report</li><li>Specific to your products and category</li><li>No call required, no obligation</li></ul>
         </div>
@@ -241,11 +265,11 @@
 
   <footer class="foot">
     <div class="wrap foot__top">
-      <p class="foot__tag">Creative production for brands that want to scale.</p>
+      <div><p class="kicker"><span>Ready to do this</span></p><p class="foot__tag">Let's get to work.</p><a class="foot__mail" href="mailto:info@bncproductionz.com">info@bncproductionz.com</a></div>
       <div class="foot__cols">
         <div><h4>Services</h4><a href="ai-product-photography/">Product photography</a><a href="performance-ad-creatives/">Ad creatives</a><a href="ai-video-commercials/">AI video</a><a href="amazon-a-plus-content/">Amazon A+</a><a href="ecommerce-website-cro/">Web &amp; CRO</a><a href="creative-subscription/">Subscription</a></div>
-        <div><h4>Studio</h4><a href="#reel">Work</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="blog/">Blog</a></div>
-        <div><h4>Talk</h4><a href="#audit">Free audit</a><a href="https://wa.me/17473364515" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.bncapparel.site/" target="_blank" rel="noopener">BNC Apparel</a></div>
+        <div><h4>Studio</h4><a href="#work">Work</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="blog/">Blog</a></div>
+        <div><h4>Talk</h4><a href="#audit">Free audit</a><a href="https://wa.me/17473364515" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+17473364515">+1 (747) 336 4515</a><a href="https://www.bncapparel.site/" target="_blank" rel="noopener">BNC Apparel</a></div>
       </div>
     </div>
     <div class="foot__word" aria-hidden="true">BNC</div>
@@ -255,6 +279,6 @@
   <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
   <script src="vendor/lenis.min.js" defer></script>
   <script src="site.js" defer></script>
-  <script type="module" src="ribbon.js"></script>
+  <script type="module" src="hero3d.js"></script>
 </body>
 </html>
