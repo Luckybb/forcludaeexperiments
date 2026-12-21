@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>BNC Productions | AI Creative &amp; Automation Studio: Ads, Leads, AI Receptionists</title>
-  <meta name="description" content="BNC Productions makes creator-style AI ads and product imagery, finds qualified leads and builds AI receptionists that answer when you can't. Get a free three-point audit." />
+  <meta name="description" content="BNC Productions makes scroll-stopping ad creatives and product imagery, finds qualified leads and builds AI receptionists that answer when you can't. Get a free three-point audit." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://www.bncproductions.com/" />
-  <meta name="theme-color" content="#101012" />
+  <meta name="theme-color" content="#0d0e0b" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BNC Productions" />
   <meta property="og:url" content="https://www.bncproductions.com/" />
   <meta property="og:title" content="BNC Productions | From first look to first call" />
-  <meta property="og:description" content="Creator-style ads, qualified leads and AI receptionists for brands and service businesses." />
+  <meta property="og:description" content="Ad creatives, qualified leads and AI receptionists for brands and service businesses." />
   <meta property="og:image" content="https://www.bncproductions.com/assets/studio/ember.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;1,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;1,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Anton&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="studio.css" />
   <script type="application/ld+json">
   {
@@ -28,27 +28,22 @@
     "url": "https://www.bncproductions.com/",
     "email": "info@bncproductionz.com",
     "founder": {"@type": "Person", "name": "Burhan Nazir"},
-    "description": "AI creative and automation studio: creator-style ads, product imagery, lead generation and AI receptionists.",
+    "description": "AI creative and automation studio: ad creatives, product imagery, lead generation and AI receptionists.",
     "areaServed": "Worldwide",
-    "sameAs": ["https://www.linkedin.com/in/burhanbnc/"],
-    "makesOffer": [
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI UGC and product ads"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "B2B lead generation"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI call automation and receptionists"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Shopify and Amazon creative"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Brand and packaging design"}}
-    ]
+    "sameAs": ["https://www.linkedin.com/in/burhanbnc/"]
   }
   </script>
 </head>
 <body>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><b id="cursorLabel"></b></span></div>
+
   <!-- HEADER -->
   <header class="hdr" id="hdr">
     <a class="logo" href="./" aria-label="BNC Productions home">BNC<span>PRODUCTIONS</span></a>
     <nav class="hdr__nav" aria-label="Main">
       <a href="#demo">Demos</a><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#studio">Studio</a>
     </nav>
-    <a class="pill pill--white" href="#audit">Start a project <i>↗</i></a>
+    <a class="pill pill--white magnet" href="#audit">Start a project <i>↗</i></a>
     <button class="hdr__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
   <div class="menu" id="menu">
@@ -58,52 +53,69 @@
   <main>
     <!-- HERO -->
     <section class="hero" id="hero" aria-labelledby="hero-h">
-      <canvas id="knot" aria-hidden="true"></canvas>
+      <canvas id="knot" data-cursor="Reshape" aria-label="Interactive line sculpture, click to reshape"></canvas>
       <div class="wrap hero__in">
         <p class="label"><b class="dot"></b>AI creative &amp; automation studio</p>
         <h1 id="hero-h" class="hero__h"><span class="ln"><span>From first</span></span><span class="ln"><span>look to</span></span><span class="ln"><span><em>first call.</em></span></span></h1>
-        <p class="hero__sub">We make creator-style ads, find qualified leads and build AI receptionists that answer when you can't.</p>
+        <p class="hero__sub">We make ads people stop for, find leads worth calling and build AI receptionists that answer when you can't.</p>
         <div class="hero__ctas">
-          <a class="pill pill--salmon" href="#demo">Try the demos <i>↘</i></a>
-          <a class="pill pill--ghost" href="#audit">Free audit <i>↗</i></a>
+          <a class="pill pill--lime magnet" href="#demo">Try the demos <i>↘</i></a>
+          <a class="pill pill--ghost magnet" href="#audit">Free audit <i>↗</i></a>
         </div>
       </div>
       <div class="wrap hero__bar">
-        <span class="mono">01 / Interactive signal</span><i class="hero__line"></i>
-        <span class="mono hero__hint">Move your cursor</span>
+        <span class="mono">01 / Interactive signal</span>
+        <div class="swatches" id="swatches" role="group" aria-label="Sculpture colors">
+          <button aria-pressed="true" style="--a:#d4ff3f;--b:#3346ff" aria-label="Lime and cobalt"></button>
+          <button aria-pressed="false" style="--a:#ff6a3d;--b:#ffd23f" aria-label="Clay and sun"></button>
+          <button aria-pressed="false" style="--a:#eeebe3;--b:#7d8cff" aria-label="Bone and periwinkle"></button>
+        </div>
+        <i class="hero__line"></i>
+        <span class="mono hero__hint" id="shapeName">Shape 01 · click it</span>
         <button class="round" id="pause" aria-label="Pause motion">Ⅱ</button>
       </div>
     </section>
 
     <!-- TICKER -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker__track">
-        <span>AI UGC ads</span><em>✦</em><span>Product imagery</span><em>✦</em><span>Lead qualification</span><em>✦</em><span>AI receptionists</span><em>✦</em><span>Shopify &amp; Amazon</span><em>✦</em><span>Brand &amp; packaging</span><em>✦</em>
-        <span>AI UGC ads</span><em>✦</em><span>Product imagery</span><em>✦</em><span>Lead qualification</span><em>✦</em><span>AI receptionists</span><em>✦</em><span>Shopify &amp; Amazon</span><em>✦</em><span>Brand &amp; packaging</span><em>✦</em>
+    <div class="ticker" id="ticker" data-cursor="Drag" aria-hidden="true">
+      <div class="ticker__track" id="tickerTrack">
+        <span>Ad creatives</span><em>✺</em><span>Product imagery</span><em>✺</em><span>Lead qualification</span><em>✺</em><span>AI receptionists</span><em>✺</em><span>Shopify &amp; Amazon</span><em>✺</em><span>Brand &amp; packaging</span><em>✺</em>
+        <span>Ad creatives</span><em>✺</em><span>Product imagery</span><em>✺</em><span>Lead qualification</span><em>✺</em><span>AI receptionists</span><em>✺</em><span>Shopify &amp; Amazon</span><em>✺</em><span>Brand &amp; packaging</span><em>✺</em>
       </div>
     </div>
 
     <!-- DEMOS -->
     <section class="demo light" id="demo" aria-labelledby="demo-h">
       <div class="wrap">
-        <p class="label">01 / Interactive demos</p>
+        <p class="label">02 / Interactive demos</p>
         <h2 id="demo-h" class="big reveal">Take a <em>test run.</em></h2>
         <div class="demo__grid">
           <div class="demo__tabs" id="tabs" role="tablist">
-            <button role="tab" aria-selected="true"><b>01</b>AI video ads<span>Product to 15s script</span></button>
+            <button role="tab" aria-selected="true"><b>01</b>Ad builder<span>Build a real ad in three taps</span></button>
             <button role="tab" aria-selected="false"><b>02</b>Lead qualification<span>Route every inquiry</span></button>
             <button role="tab" aria-selected="false"><b>03</b>AI receptionist<span>Answer after hours</span></button>
           </div>
           <div class="panel" id="panel">
             <p class="mono panel__tag">Scripted preview · no live connections</p>
-            <h3 id="question">Pick a product for a 15-second ad.</h3>
+            <h3 id="question">Pick a product.</h3>
             <div class="chips" id="choices"></div>
+            <div class="chips chips--sub" id="sub"></div>
             <div class="panel__body">
               <div class="panel__out" id="result" aria-live="polite"></div>
               <div class="panel__vis" id="vis" aria-hidden="true">
-                <div class="phone"><div class="phone__screen"><img id="visImg" alt="" /><div class="phone__cap" id="visCap"></div><div class="phone__bar"><i id="visProg"></i></div></div></div>
-                <div class="lead"><div class="lead__top"><span class="mono">Inbound lead</span><b id="leadTag">Hot</b></div><p id="leadQuote"></p><div class="meter"><i id="leadMeter"></i></div><p class="mono" id="leadScore">Fit score 92</p></div>
-                <div class="call"><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="mono" id="callState">Incoming call · 9:42 PM</p></div>
+                <div class="phone" id="phone" data-fmt="story">
+                  <div class="phone__screen">
+                    <div class="ad ad--live" id="liveAd">
+                      <img id="visImg" alt="" />
+                      <div class="ad__top"><i class="ad__prog"><b id="visProg"></b></i><span class="ad__brand"><b class="ad__av" id="visAv">F</b><span id="visBrand">forma.audio</span><small>Sponsored</small></span></div>
+                      <span class="ad__sticker" id="visSticker">New</span>
+                      <p class="ad__hook" id="visCap"></p>
+                      <span class="ad__cta" id="visCta">Shop now</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="lead"><div class="lead__top"><span class="mono">Inbound lead</span><b id="leadTag">Hot</b></div><p id="leadQuote"></p><div class="meter"><i id="leadMeter"></i></div><p class="mono" id="leadScore">Fit score 92</p><div class="lead__route"><span class="mono">Route to</span><b id="leadRoute">Sales, today</b></div></div>
+                <div class="call"><button class="call__btn" id="callBtn" data-cursor="Call" aria-label="Play call">✆</button><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="mono" id="callState">Incoming call · 9:42 PM</p></div>
               </div>
             </div>
           </div>
@@ -111,49 +123,158 @@
       </div>
     </section>
 
-    <!-- WORK -->
+    <!-- WORK: AD WALL -->
     <section class="work" id="work" aria-labelledby="work-h">
       <div class="wrap">
         <div class="work__head">
           <div>
-            <p class="label">02 / Studio concepts</p>
-            <h2 id="work-h" class="big reveal">Campaign <em>studies.</em></h2>
+            <p class="label">03 / Studio concepts</p>
+            <h2 id="work-h" class="big reveal">Ads, not <em>pictures.</em></h2>
           </div>
-          <p class="note">Original studio explorations. Forma and Ember use AI assisted imagery. Pulp is a 3D packaging study. Lumi and Noir are 3D renders made in house.</p>
+          <div class="work__side">
+            <p class="note">Concept campaigns for studio brands. Every frame is built like a real placement: hook, product, proof, call to action. Drag the wall, then click any card to flip it and read the brief behind it.</p>
+            <div class="arrows"><button class="round round--line" id="wallPrev" aria-label="Previous">←</button><button class="round round--line" id="wallNext" aria-label="Next">→</button></div>
+          </div>
         </div>
-        <div class="studies">
-          <article class="study reveal">
-            <div class="study__img tilt"><img src="assets/studio/forma.webp" alt="Forma headphone campaign: chrome headphones on electric blue" loading="lazy" width="1536" height="1024" /></div>
-            <div class="study__meta"><h3>Forma</h3><span class="mono">Consumer tech</span></div>
-            <details><summary>Art direction &amp; product imagery</summary><p>Hero stills and ad crops built around one hook: comfort you can see. Blue studio light, a red cable as the guide line through every frame.</p></details>
-          </article>
-          <article class="study reveal">
-            <div class="study__img tilt"><img src="assets/studio/ember.webp" alt="Ember perfume campaign: amber bottle in a fiery splash" loading="lazy" width="1536" height="1024" /></div>
-            <div class="study__meta"><h3>Ember</h3><span class="mono">Fragrance</span></div>
-            <details><summary>Packaging &amp; campaign concept</summary><p>A launch world for a warm amber scent: liquid splash stills, a slow motion spray cut and a bottle that glows like the last minute of sunset.</p></details>
-          </article>
-          <article class="study study--wide reveal">
-            <div class="pulp" id="pulp">
-              <div class="pulp__word" aria-hidden="true"><span>PU</span><span>LP</span></div>
-              <button class="pulp__can" id="can" aria-label="Pulp can, drag or use arrow keys to spin"><img src="assets/studio/pulp/0.webp" alt="3D Pulp citrus can" draggable="false" /></button>
-              <button class="pulp__spin mono" id="spinBtn">⟳ Drag to spin</button>
+      </div>
+      <div class="wall" id="wall" data-cursor="Drag">
+        <div class="wall__track" id="wallTrack">
+          <article class="card card--story" tabindex="0">
+            <div class="card__in">
+              <div class="card__front ad">
+                <img src="assets/studio/forma.webp" alt="Forma headphones story ad" loading="lazy" style="object-position:40% 50%" />
+                <div class="ad__top"><i class="ad__prog"><b style="width:62%"></b></i><span class="ad__brand"><b class="ad__av">F</b><span>forma.audio</span><small>Sponsored</small></span></div>
+                <span class="ad__sticker ad__sticker--lime">8h comfort</span>
+                <p class="ad__hook">8 hours.<br/>Zero ear ache.</p>
+                <span class="ad__cta">Feel the fit ↑</span>
+              </div>
+              <div class="card__back">
+                <span class="mono">Forma · Story 9:16</span>
+                <h3>Brief</h3><p>Over-ear headphones for people on calls all day. The top question in reviews: do they hurt after a while?</p>
+                <h3>Hook</h3><p>Answer the objection in the first second, then prove it with the cushion press.</p>
+                <h3>Placement</h3><p>Instagram and TikTok stories, cold audiences.</p>
+              </div>
             </div>
-            <div class="study__meta"><h3>Pulp</h3><span class="mono">Beverage</span></div>
-            <details><summary>3D packaging &amp; interactive display</summary><p>A citrus soda can modelled in 3D so the label can be checked from every angle, then used for product pages, ads and this drag to spin display.</p></details>
+            <p class="card__cap"><b>Forma</b><span class="mono">Story · Consumer tech</span></p>
           </article>
-          <article class="study reveal">
-            <div class="study__img tilt study__img--cream"><img src="assets/work/serum-sun.jpg" alt="Lumi serum 3D render on a sun yellow set" loading="lazy" /></div>
-            <div class="study__meta"><h3>Lumi</h3><span class="mono">Skincare</span></div>
-            <details><summary>3D product render &amp; PDP stills</summary><p>A dropper bottle built in 3D, lit like a studio shoot. One model gives every angle, color and season without booking a shoot.</p></details>
+          <article class="card card--story" tabindex="0">
+            <div class="card__in">
+              <div class="card__front ad ad--reel">
+                <img src="assets/studio/ember.webp" alt="Ember perfume reel ad" loading="lazy" style="object-position:62% 50%" />
+                <div class="ad__rail"><span>♡<small>Like</small></span><span>◌<small>Reply</small></span><span>↗<small>Share</small></span></div>
+                <p class="ad__pov">POV: you smell like the last ten minutes of sunset</p>
+                <span class="ad__cta ad__cta--bar">Explore Ember <i>›</i></span>
+              </div>
+              <div class="card__back">
+                <span class="mono">Ember · Reel 9:16</span>
+                <h3>Brief</h3><p>A warm amber scent launching online, where nobody can smell it.</p>
+                <h3>Hook</h3><p>Sell the feeling, not the notes. A POV caption people repeat in comments.</p>
+                <h3>Placement</h3><p>Reels and TikTok, with three caption variants to test.</p>
+              </div>
+            </div>
+            <p class="card__cap"><b>Ember</b><span class="mono">Reel · Fragrance</span></p>
           </article>
-          <article class="study reveal">
-            <div class="study__img tilt"><img src="assets/work/perfume-ink.jpg" alt="Noir perfume 3D render with gold orbs" loading="lazy" /></div>
-            <div class="study__meta"><h3>Noir</h3><span class="mono">Fragrance</span></div>
-            <details><summary>Night campaign scenes</summary><p>Dark glass, gold details and soft rim light. Built for 9:16 stories where the product has one second to stop the thumb.</p></details>
+          <article class="card card--feed" tabindex="0">
+            <div class="card__in">
+              <div class="card__front ad ad--pulp">
+                <div class="ad__feedhead"><b class="ad__av ad__av--clay">P</b><span>pulp.drinks<small>Sponsored</small></span><i>···</i></div>
+                <div class="ad__pulpart">
+                  <span class="ad__big">SOUND<br/>ON.</span>
+                  <img src="assets/studio/pulp/3.webp" alt="Pulp citrus can feed ad" loading="lazy" />
+                  <span class="ad__burst">0g<br/>sugar</span>
+                </div>
+                <div class="ad__feedfoot"><span>Real orange. Real pulp. Nothing else.</span><b>Shop now</b></div>
+              </div>
+              <div class="card__back">
+                <span class="mono">Pulp · Feed 4:5</span>
+                <h3>Brief</h3><p>A citrus soda competing with brands ten times its size on the same shelf.</p>
+                <h3>Hook</h3><p>Loud type, one claim, a can you can almost hear opening.</p>
+                <h3>Placement</h3><p>Facebook and Instagram feed, retargeting site visitors.</p>
+              </div>
+            </div>
+            <p class="card__cap"><b>Pulp</b><span class="mono">Feed · Beverage</span></p>
           </article>
+          <article class="card card--feed" tabindex="0">
+            <div class="card__in">
+              <div class="card__front ad ad--amz">
+                <div class="amz__img"><img src="assets/work/serum-sun.jpg" alt="Lumi serum Amazon listing image" loading="lazy" /></div>
+                <ul class="amz__call">
+                  <li><b>15%</b>Vitamin C</li>
+                  <li><b>0</b>Added fragrance</li>
+                  <li><b>30ml</b>Glass dropper</li>
+                </ul>
+                <p class="amz__title">Lumi Brightening Serum, 15% Vitamin C, 30 ml</p>
+                <span class="amz__btn">Add to cart</span>
+              </div>
+              <div class="card__back">
+                <span class="mono">Lumi · Amazon 4:5</span>
+                <h3>Brief</h3><p>Skincare listing images that answer "what is in it?" before shoppers scroll to the bullets.</p>
+                <h3>Hook</h3><p>Three numbers, big and readable on a phone. No stock model, no fluff.</p>
+                <h3>Placement</h3><p>Amazon main gallery and A+ module.</p>
+              </div>
+            </div>
+            <p class="card__cap"><b>Lumi</b><span class="mono">Amazon · Skincare</span></p>
+          </article>
+          <article class="card card--feed" tabindex="0">
+            <div class="card__in">
+              <div class="card__front ad ad--split">
+                <div class="split__img"><img src="assets/work/perfume-ink.jpg" alt="Noir perfume static ad" loading="lazy" /></div>
+                <div class="split__copy">
+                  <span class="mono">Noir · Eau de parfum</span>
+                  <p>The scent they <em>ask</em> about.</p>
+                  <span class="ad__cta ad__cta--lime">Find your size</span>
+                </div>
+              </div>
+              <div class="card__back">
+                <span class="mono">Noir · Static 4:5</span>
+                <h3>Brief</h3><p>A night fragrance for gifting season. Buyers are often not the wearer.</p>
+                <h3>Hook</h3><p>Social proof without fake reviews: the compliment is the product.</p>
+                <h3>Placement</h3><p>Meta feed and Pinterest, gift audiences.</p>
+              </div>
+            </div>
+            <p class="card__cap"><b>Noir</b><span class="mono">Static · Fragrance</span></p>
+          </article>
+          <article class="card card--story" tabindex="0">
+            <div class="card__in">
+              <div class="card__front ad ad--ugc">
+                <img src="assets/work/can-navy.jpg" alt="Fizz can UGC style ad" loading="lazy" />
+                <div class="ugc__bubble">“ok I did not expect a can to taste like actual fruit”</div>
+                <div class="ugc__caps"><span>tried</span><span>it</span><span>so</span><span>you</span><span>don't</span><span>have</span><span>to</span></div>
+                <span class="ad__cta">Try the 6 pack</span>
+              </div>
+              <div class="card__back">
+                <span class="mono">Fizz · UGC 9:16</span>
+                <h3>Brief</h3><p>Creator-style first reactions without booking twenty creators.</p>
+                <h3>Hook</h3><p>Native captions, a reaction line that sounds human, product in hand by second two.</p>
+                <h3>Placement</h3><p>TikTok and Reels.</p>
+              </div>
+            </div>
+            <p class="card__cap"><b>Fizz</b><span class="mono">UGC · Beverage</span></p>
+          </article>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="spin3d reveal">
+          <div class="pulp" id="pulp">
+            <div class="pulp__word" aria-hidden="true"><span>PU</span><span>LP</span></div>
+            <button class="pulp__can" id="can" data-cursor="Spin" aria-label="Pulp can, drag or use arrow keys to spin"><img src="assets/studio/pulp/0.webp" alt="3D Pulp citrus can" draggable="false" /></button>
+            <div class="pulp__flavors" id="flavors" role="group" aria-label="Backdrop color">
+              <button aria-pressed="true" style="--c:#ff6a1f" aria-label="Orange"></button>
+              <button aria-pressed="false" style="--c:#3346ff" aria-label="Cobalt"></button>
+              <button aria-pressed="false" style="--c:#d4ff3f" aria-label="Lime"></button>
+              <button aria-pressed="false" style="--c:#0d0e0b" aria-label="Ink"></button>
+            </div>
+            <button class="pulp__spin mono" id="spinBtn">⟳ Drag to spin</button>
+          </div>
+          <div class="spin3d__copy">
+            <p class="label">3D packaging</p>
+            <h3>Spin it. <em>Recolor it.</em></h3>
+            <p>One 3D model gives you every angle, every colorway and every ad format, before a single unit is printed. Drag the can, then try a backdrop.</p>
+          </div>
         </div>
         <div class="client reveal">
-          <span class="mono client__tag"><b class="dot dot--green"></b>Client work</span>
+          <span class="mono client__tag"><b class="dot"></b>Client work</span>
           <p><strong>Dream in Defiance.</strong> Full launch creative, store and ads for a creator brand with a 300K subscriber audience.</p>
         </div>
       </div>
@@ -163,31 +284,44 @@
     <section class="services light" id="services" aria-labelledby="svc-h">
       <div class="wrap svc__grid">
         <div class="svc__side">
-          <p class="label">03 / Services</p>
+          <p class="label">04 / Services</p>
           <h2 id="svc-h" class="big reveal">What you <em>get.</em></h2>
           <p class="svc__lead">One studio for the whole path: the ad that gets the first look, the page that converts it and the follow-up that turns it into a call.</p>
         </div>
         <div class="acc" id="acc">
-          <details open><summary><b>01</b>AI UGC &amp; product ads<i></i></summary><div><p>Send one product and the question your customers ask most. We turn it into a creator-style video script, synthetic presenter footage, product shots and short edits for paid social. You approve the script and product claims first.</p><a class="more" href="performance-ad-creatives/">Ad creatives in detail ↗</a></div></details>
-          <details><summary><b>02</b>B2B lead generation<i></i></summary><div><p>We define who is worth talking to, build verified lists and write outreach that leads with something useful about their business. Replies are qualified before they ever reach your calendar.</p></div></details>
-          <details><summary><b>03</b>AI call automation<i></i></summary><div><p>An AI receptionist that answers after hours, books visits, quotes approved prices and hands real conversations to a human. It never promises what your calendar can't keep.</p></div></details>
-          <details><summary><b>04</b>Shopify &amp; Amazon<i></i></summary><div><p>Product pages, A+ content and listing images that answer questions before they are asked, built for mobile shoppers and marketplace rules.</p><a class="more" href="amazon-a-plus-content/">Amazon A+ ↗</a> <a class="more" href="ecommerce-website-cro/">Web &amp; CRO ↗</a></div></details>
-          <details><summary><b>05</b>Brand &amp; packaging<i></i></summary><div><p>Identity, labels and 3D packaging you can spin, test and reuse across ads and product pages, so launch day doesn't wait on a photoshoot.</p><a class="more" href="ai-product-photography/">Product imagery ↗</a></div></details>
+          <details open data-img="assets/studio/forma.webp"><summary data-cursor="Open"><b>01</b>Ad creatives &amp; UGC<i></i></summary><div><p>Send one product and the question your customers ask most. We turn it into hooks, creator-style scripts, statics and short edits for paid social. You approve the script and every product claim first.</p><a class="more" href="performance-ad-creatives/">Ad creatives in detail ↗</a></div></details>
+          <details data-img="assets/work/can-navy.jpg"><summary data-cursor="Open"><b>02</b>B2B lead generation<i></i></summary><div><p>We define who is worth talking to, build verified lists and write outreach that leads with something useful about their business. Replies are qualified before they reach your calendar.</p></div></details>
+          <details data-img="assets/studio/ember.webp"><summary data-cursor="Open"><b>03</b>AI call automation<i></i></summary><div><p>An AI receptionist that answers after hours, books visits, quotes approved prices and hands real conversations to a human. It never promises what your calendar can't keep.</p></div></details>
+          <details data-img="assets/work/serum-sun.jpg"><summary data-cursor="Open"><b>04</b>Shopify &amp; Amazon<i></i></summary><div><p>Product pages, A+ content and listing images that answer questions before they are asked, built for mobile shoppers and marketplace rules.</p><a class="more" href="amazon-a-plus-content/">Amazon A+ ↗</a> <a class="more" href="ecommerce-website-cro/">Web &amp; CRO ↗</a></div></details>
+          <details data-img="assets/studio/pulp/5.webp"><summary data-cursor="Open"><b>05</b>Brand &amp; packaging<i></i></summary><div><p>Identity, labels and 3D packaging you can spin, test and reuse across ads and product pages, so launch day doesn't wait on a photoshoot.</p><a class="more" href="ai-product-photography/">Product imagery ↗</a></div></details>
         </div>
       </div>
+      <div class="svc__float" id="svcFloat" aria-hidden="true"><img alt="" /></div>
     </section>
 
     <!-- PROCESS -->
     <section class="process" aria-labelledby="proc-h">
       <div class="wrap">
-        <p class="label">04 / How it works</p>
-        <h2 id="proc-h" class="big reveal">Four steps, <em>no guesswork.</em></h2>
-        <ol class="steps">
-          <li class="reveal"><span class="steps__n">01</span><h3>Free audit</h3><p>A three-point review of your ad, landing page and follow-up. The few changes that matter most, in plain words.</p></li>
-          <li class="reveal"><span class="steps__n">02</span><h3>Brief</h3><p>Your reviews, competitors and best sellers become hooks, scripts and a clear list of what to build first.</p></li>
-          <li class="reveal"><span class="steps__n">03</span><h3>Build</h3><p>AI handles volume. We handle taste, accuracy and claims. You approve everything on one shared board.</p></li>
-          <li class="reveal"><span class="steps__n">04</span><h3>Improve</h3><p>Each month we keep what worked, retire what didn't and build the next batch around the winners.</p></li>
-        </ol>
+        <div class="process__head">
+          <div><p class="label">05 / How it works</p><h2 id="proc-h" class="big reveal">Four steps, <em>no guesswork.</em></h2></div>
+          <p class="note note--on">Click a step, or let it play.</p>
+        </div>
+        <div class="flow" id="flow">
+          <div class="flow__steps" role="tablist">
+            <button role="tab" aria-selected="true"><span>01</span>Free audit<i></i></button>
+            <button role="tab" aria-selected="false"><span>02</span>Brief<i></i></button>
+            <button role="tab" aria-selected="false"><span>03</span>Build<i></i></button>
+            <button role="tab" aria-selected="false"><span>04</span>Improve<i></i></button>
+          </div>
+          <div class="flow__stage">
+            <div class="flow__num" id="flowNum">01</div>
+            <div class="flow__copy">
+              <h3 id="flowTitle">Free audit</h3>
+              <p id="flowText"></p>
+              <ul id="flowList"></ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -195,17 +329,21 @@
     <section class="pricing light" id="pricing" aria-labelledby="price-h">
       <div class="wrap">
         <div class="pricing__head">
-          <div><p class="label">05 / Pricing</p><h2 id="price-h" class="big reveal">Simple plans. <em>No lock in.</em></h2></div>
-          <p class="note note--dark">Start with a one week sprint. If it works, the fee is credited in full toward your first month.</p>
+          <div><p class="label">06 / Pricing</p><h2 id="price-h" class="big reveal">Simple plans. <em>No lock in.</em></h2></div>
+          <div class="finder">
+            <label for="need" class="mono">How many ad assets a month?</label>
+            <div class="finder__row"><input type="range" id="need" min="4" max="60" value="20" step="1" /><output id="needOut">20</output></div>
+            <p id="needTip">Growth fits best.</p>
+          </div>
         </div>
         <div class="sprint reveal">
           <div><span class="mono">Start here</span><h3>7 day creative sprint</h3><p>5 fresh ad variants (static and motion) plus one product page hero redesign for your best seller.</p></div>
-          <div class="sprint__price"><b>$490</b><span>one time, credited to month one</span><a class="pill pill--salmon" href="#audit">Start a sprint <i>↗</i></a></div>
+          <div class="sprint__price"><b>$490</b><span>one time, credited to month one</span><a class="pill pill--lime magnet" href="#audit">Start a sprint <i>↗</i></a></div>
         </div>
-        <div class="plans">
-          <article class="plan reveal"><h3>Starter</h3><p class="plan__price"><b>$1,500</b>/mo</p><p class="plan__for">Testing paid social for the first time.</p><ul><li>12 ad assets a month</li><li>AI lifestyle product scenes</li><li>3 hook variations</li><li>1 product page audit</li></ul><a class="pill pill--line" href="#audit">Get started <i>↗</i></a></article>
-          <article class="plan plan--hot reveal"><span class="plan__tag mono">Most popular</span><h3>Growth</h3><p class="plan__price"><b>$2,500</b>/mo</p><p class="plan__for">Spending on ads and ready to test weekly.</p><ul><li>25 ad assets a month</li><li>6 short form video ads</li><li>2 product page redesigns</li><li>Biweekly strategy call</li><li>48 to 72 hour delivery</li></ul><a class="pill pill--salmon" href="#audit">Get started <i>↗</i></a></article>
-          <article class="plan reveal"><h3>Scale</h3><p class="plan__price"><b>$4,000</b>/mo</p><p class="plan__for">Ads, PDPs and Amazon in one place.</p><ul><li>45+ assets incl. 12 videos</li><li>30 product scene SKUs</li><li>Amazon A+ or store updates</li><li>Weekly strategy and CRO</li></ul><a class="pill pill--line" href="#audit">Get started <i>↗</i></a></article>
+        <div class="plans" id="plans">
+          <article class="plan" data-max="12"><h3>Starter</h3><p class="plan__price"><b>$1,500</b>/mo</p><p class="plan__for">Testing paid social for the first time.</p><ul><li>12 ad assets a month</li><li>AI lifestyle product scenes</li><li>3 hook variations</li><li>1 product page audit</li></ul><a class="pill pill--line" href="#audit">Get started <i>↗</i></a></article>
+          <article class="plan" data-max="25"><span class="plan__tag mono">Most popular</span><h3>Growth</h3><p class="plan__price"><b>$2,500</b>/mo</p><p class="plan__for">Spending on ads and ready to test weekly.</p><ul><li>25 ad assets a month</li><li>6 short form video ads</li><li>2 product page redesigns</li><li>Biweekly strategy call</li><li>48 to 72 hour delivery</li></ul><a class="pill pill--line" href="#audit">Get started <i>↗</i></a></article>
+          <article class="plan" data-max="999"><h3>Scale</h3><p class="plan__price"><b>$4,000</b>/mo</p><p class="plan__for">Ads, PDPs and Amazon in one place.</p><ul><li>45+ assets incl. 12 videos</li><li>30 product scene SKUs</li><li>Amazon A+ or store updates</li><li>Weekly strategy and CRO</li></ul><a class="pill pill--line" href="#audit">Get started <i>↗</i></a></article>
         </div>
         <p class="fine">Lead generation and AI receptionists are quoted per project after the free audit.</p>
       </div>
@@ -214,23 +352,22 @@
     <!-- FAQ -->
     <section class="faq" aria-labelledby="faq-h">
       <div class="wrap faq__grid">
-        <div><p class="label">06 / FAQ</p><h2 id="faq-h" class="big reveal">Good <em>questions.</em></h2></div>
+        <div><p class="label">07 / FAQ</p><h2 id="faq-h" class="big reveal">Good <em>questions.</em></h2></div>
         <div class="faq__list">
-          <details><summary>Will AI ads look fake or get my product wrong?</summary><p>Not when a human checks them. AI builds the scene, then we fix labels, logos, colors and proportions by hand. You approve the script and every product claim first.</p></details>
-          <details><summary>Should I be running ads yet?</summary><p>Maybe not. If your offer, landing page or follow-up is weak, more spend just costs more. The free audit tells you honestly what to fix first, even if the answer isn't ads.</p></details>
-          <details><summary>Does the AI receptionist replace my team?</summary><p>No. It covers the hours you can't, collects details and books what your calendar allows. Anything unusual goes to a person.</p></details>
-          <details><summary>Is there a contract?</summary><p>Creative plans are month to month with 14 days notice. Automation projects are scoped and quoted up front.</p></details>
-          <details><summary>Who owns the work?</summary><p>You do. Full usage rights and editable source files are included once each month is paid.</p></details>
+          <details><summary data-cursor="Open">Will AI ads look fake or get my product wrong?</summary><p>Not when a human checks them. AI builds the scene, then we fix labels, logos, colors and proportions by hand, and design the ad around it like any real placement. You approve the script and every claim first.</p></details>
+          <details><summary data-cursor="Open">Should I be running ads yet?</summary><p>Maybe not. If your offer, landing page or follow-up is weak, more spend just costs more. The free audit tells you honestly what to fix first, even if the answer isn't ads.</p></details>
+          <details><summary data-cursor="Open">Does the AI receptionist replace my team?</summary><p>No. It covers the hours you can't, collects details and books what your calendar allows. Anything unusual goes to a person.</p></details>
+          <details><summary data-cursor="Open">Is there a contract?</summary><p>Creative plans are month to month with 14 days notice. Automation projects are scoped and quoted up front.</p></details>
+          <details><summary data-cursor="Open">Who owns the work?</summary><p>You do. Full usage rights and editable source files are included once each month is paid.</p></details>
         </div>
       </div>
     </section>
 
     <!-- CTA / AUDIT -->
     <section class="cta" id="studio" aria-labelledby="cta-h">
-      <div class="cta__orb" aria-hidden="true"></div>
       <div class="wrap cta__grid" id="audit">
         <div>
-          <p class="label">07 / BNC Productions</p>
+          <p class="label">08 / BNC Productions</p>
           <h2 id="cta-h" class="big">Where do leads <em>drop off?</em></h2>
           <p class="cta__p">Led by Burhan Nazir in Pakistan, our independent studio works with brands and service businesses worldwide.</p>
           <p class="cta__p">Share your website for a free three-point review of your ad, landing page and follow-up process.</p>
@@ -239,19 +376,20 @@
         <form class="form" id="auditForm" name="creative-audit" method="POST" data-netlify="true" netlify-honeypot="_honey" action="/thanks.html">
           <input type="hidden" name="form-name" value="creative-audit" />
           <p class="hp"><label>Leave empty <input name="_honey" /></label></p>
-          <h3>Free three-point audit</h3>
+          <div class="form__head"><h3>Free three-point audit</h3><span class="mono" id="formStep">0 / 3</span></div>
+          <div class="form__bar"><i id="formBar"></i></div>
           <label class="f"><span>Your name</span><input name="name" required autocomplete="name" maxlength="90" /></label>
           <label class="f"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
           <label class="f"><span>Website link</span><input name="website" required placeholder="https://" maxlength="350" /></label>
           <fieldset class="chips chips--form">
             <legend>What do you need?</legend>
-            <label><input type="checkbox" name="need" value="AI ads" /><span>AI ads</span></label>
+            <label><input type="checkbox" name="need" value="Ad creatives" /><span>Ad creatives</span></label>
             <label><input type="checkbox" name="need" value="Leads" /><span>Leads</span></label>
             <label><input type="checkbox" name="need" value="AI receptionist" /><span>AI receptionist</span></label>
             <label><input type="checkbox" name="need" value="Shopify / Amazon" /><span>Shopify / Amazon</span></label>
             <label><input type="checkbox" name="need" value="Brand / packaging" /><span>Brand</span></label>
           </fieldset>
-          <button class="pill pill--salmon pill--block" type="submit">Get a free audit <i>↗</i></button>
+          <button class="pill pill--ink pill--block" type="submit">Get a free audit <i>↗</i></button>
         </form>
       </div>
     </section>
@@ -263,8 +401,8 @@
       <nav class="ftr__nav"><a href="ai-product-photography/">Product imagery</a><a href="performance-ad-creatives/">Ad creatives</a><a href="ai-video-commercials/">AI video</a><a href="amazon-a-plus-content/">Amazon A+</a><a href="ecommerce-website-cro/">Web &amp; CRO</a><a href="blog/">Blog</a></nav>
       <div class="ftr__contact"><a href="mailto:info@bncproductionz.com">info@bncproductionz.com</a><a href="https://www.linkedin.com/in/burhanbnc/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </div>
-    <div class="ftr__word" aria-hidden="true">BNC<em>productions</em></div>
-    <div class="wrap ftr__bot"><span>© <span id="yr">2026</span> BNC Productions</span><span>Independent studio, working worldwide</span></div>
+    <div class="ftr__word" id="ftrWord" aria-hidden="true">BNC<em>productions</em></div>
+    <div class="wrap ftr__bot"><span>© <span id="yr">2026</span> BNC Productions</span><button class="totop mono" id="toTop">Back to top ↑</button><span>Independent studio, working worldwide</span></div>
   </footer>
 
   <script src="studio.js" defer></script>
