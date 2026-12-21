@@ -230,7 +230,7 @@
   const cv = $('#shader');
   if (cv) {
     const gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false });
-    if (!gl) { cv.style.background = 'radial-gradient(ellipse at 70% 30%, #7a2408, #070707 70%)'; return; }
+    if (!gl) { cv.style.background = 'radial-gradient(ellipse at 70% 30%, #1e2bd6, #0d0e0b 70%)'; return; }
     const vs = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
     const fs = `precision highp float;
       uniform vec2 r;uniform float t;uniform vec2 m;
@@ -246,10 +246,10 @@
         float f=fbm(p*1.6+w*2.);
         vec2 mm=(m-.5)*vec2(r.x/r.y,1.);
         float glow=exp(-3.5*length(p-vec2(.45,.12)-mm*.15));
-        vec3 c=mix(vec3(.027),vec3(.42,.09,.02),smoothstep(.35,.8,f));
-        c=mix(c,vec3(1.,.42,.17),smoothstep(.62,.95,f)*.85);
-        c=mix(c,vec3(1.,.82,.7),smoothstep(.82,1.05,f+w.x*.15)*.6);
-        c+=vec3(1.,.35,.12)*glow*.35*f;
+        vec3 c=mix(vec3(.05,.055,.045),vec3(.12,.16,.75),smoothstep(.35,.8,f));
+        c=mix(c,vec3(.2,.27,1.),smoothstep(.62,.95,f)*.85);
+        c=mix(c,vec3(.83,1.,.25),smoothstep(.82,1.05,f+w.x*.15)*.6);
+        c+=vec3(.2,.27,1.)*glow*.35*f;
         c*=smoothstep(1.25,.2,length(p-vec2(.35,0.)));
         c*=.9;
         gl_FragColor=vec4(c,1.);

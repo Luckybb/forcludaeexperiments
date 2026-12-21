@@ -197,7 +197,7 @@ function shell({ base, title, desc, url, schema, body, ogType = 'website' }) {
   <meta name="description" content="${esc(desc)}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${url}" />
-  <meta name="theme-color" content="#070707" />
+  <meta name="theme-color" content="#0d0e0b" />
   <meta property="og:type" content="${ogType}" />
   <meta property="og:site_name" content="BNC Productions" />
   <meta property="og:url" content="${url}" />
@@ -207,8 +207,9 @@ function shell({ base, title, desc, url, schema, body, ogType = 'website' }) {
   <link rel="icon" href="${base}favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;1,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${base}styles.css" />
+  <link rel="stylesheet" href="${base}theme.css" />
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body class="blog-page">
@@ -216,28 +217,26 @@ function shell({ base, title, desc, url, schema, body, ogType = 'website' }) {
   <div class="cursor" aria-hidden="true"><span></span></div>
   ${svgDefs}
   <div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
-  <header class="nav" id="nav">
-    <a class="nav__logo" href="${base}" aria-label="BNC Productions home"><span class="logo-mark">B</span><span>BNC <em>Productions</em></span></a>
-    <nav class="nav__links" aria-label="Main">${nav}</nav>
-    <a class="btn btn--sm btn--light magnetic" href="${base}#audit">Free creative audit</a>
-    <button class="nav__burger" aria-label="Open menu" aria-expanded="false" id="burger"><span></span><span></span></button>
+  <header class="hdr" id="hdr">
+    <a class="logo" href="${base}" aria-label="BNC Productions home">BNC<span>PRODUCTIONS</span></a>
+    <nav class="hdr__nav" aria-label="Main"><a href="${base}#demo">Demos</a><a href="${base}#work">Work</a><a href="${base}#services">Services</a><a href="${base}#pricing">Pricing</a><a href="${base}blog/" aria-current="page">Blog</a></nav>
+    <a class="pill pill--white" href="${base}#audit">Start a project <i>↗</i></a>
+    <button class="hdr__burger" id="hburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
-  <div class="mobile-menu" id="mobileMenu">${nav}<a href="${base}#audit" class="mm-cta">Get a free creative audit</a></div>
+  <div class="menu" id="hmenu"><a href="${base}#demo">Demos</a><a href="${base}#work">Work</a><a href="${base}#services">Services</a><a href="${base}#pricing">Pricing</a><a href="${base}blog/">Blog</a><a href="${base}#audit">Free audit</a></div>
   <main id="top">
 ${body}
   </main>
-  <footer class="footer">
-    <div class="container footer__top">
-      <div><p class="footer__tag">Creative production for brands that want to scale.</p><a class="btn btn--light magnetic" href="${base}#audit">Get a free creative audit</a></div>
-      <div class="footer__cols">
-        <div><h4>Services</h4><a href="${base}ai-product-photography/">Product photography</a><a href="${base}performance-ad-creatives/">Performance ads</a><a href="${base}ai-video-commercials/">AI video</a><a href="${base}amazon-a-plus-content/">Amazon A+</a><a href="${base}ecommerce-website-cro/">Web &amp; CRO</a><a href="${base}creative-subscription/">Creative subscription</a></div>
-        <div><h4>Studio</h4><a href="${base}#work">Work</a><a href="${base}#pricing">Pricing</a><a href="${base}#faq">FAQ</a><a href="${base}blog/">Blog</a></div>
-        <div><h4>Family</h4><a href="https://www.bncapparel.site/" target="_blank" rel="noopener">BNC Apparel</a><a href="${WA}" target="_blank" rel="noopener">WhatsApp</a></div>
-      </div>
+  <footer class="ftr">
+    <div class="ftr__wrap ftr__top">
+      <a class="logo" href="${base}">BNC<span>PRODUCTIONS</span></a>
+      <nav class="ftr__nav"><a href="${base}ai-product-photography/">Product imagery</a><a href="${base}performance-ad-creatives/">Ad creatives</a><a href="${base}ai-video-commercials/">AI video</a><a href="${base}amazon-a-plus-content/">Amazon A+</a><a href="${base}ecommerce-website-cro/">Web &amp; CRO</a><a href="${base}creative-subscription/">Subscription</a><a href="${base}blog/">Blog</a></nav>
+      <div class="ftr__contact"><a href="mailto:info@bncproductionz.com">info@bncproductionz.com</a><a href="https://wa.me/17473364515" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://www.linkedin.com/in/burhanbnc/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </div>
-    <div class="footer__word" aria-hidden="true">BNC<em>Productions</em></div>
-    <div class="container footer__bot"><span>© <span id="yr">2026</span> BNC Productions</span><span>Remote studio, working with brands in the US, UK, EU and Australia</span></div>
+    <div class="ftr__word" id="ftrWord" aria-hidden="true">BNC<em>productions</em></div>
+    <div class="ftr__wrap ftr__bot"><span>© <span id="yr">2026</span> BNC Productions</span><button class="totop" id="toTop">Back to top ↑</button><span>Independent studio, working worldwide</span></div>
   </footer>
+  <script src="${base}chrome.js" defer></script>
   <script src="${base}main.js" defer></script>
 </body>
 </html>
