@@ -482,3 +482,5 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 :where(a,button,summary,input,[tabindex]):focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
 .light :where(a,button,summary,input,[tabindex]):focus-visible,.cta :where(a,button,summary):focus-visible{outline-color:var(--cobalt)}
 .call__btn svg{display:block}
+
+.hero__in>.hero__h,.hero__in>.hero__sub,.hero__in>.label{pointer-events:none}

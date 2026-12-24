@@ -40,10 +40,14 @@
     });
     nav.addEventListener('mouseleave', () => moveTo(active));
     const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
-    const spy = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { active = map.get(e.target.id) || null; if (!nav.matches(':hover')) moveTo(active); }
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    ['hero', ...map.keys()].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+    const secs = [...document.querySelectorAll('main section')];
+    const spy = () => {
+      const y = innerHeight * 0.4; let cur = null;
+      secs.forEach(s => { if (s.getBoundingClientRect().top <= y) cur = s; });
+      const a = cur && cur.id ? map.get(cur.id) || null : null;
+      if (a !== active) { active = a; if (!nav.matches(':hover')) moveTo(active); }
+    };
+    addEventListener('scroll', spy, { passive: true }); spy();
   }
 
   const burger = $('#burger');
@@ -207,7 +211,7 @@
       [['Lead', '“Can I change the last cut?”'], ['Action', 'Route to the project owner with the revision request. Exclude from new sales outreach.']]
     ],
     vis: [
-      { tag: 'Hot', score: 92, quote: 'Three launch videos, two weeks, budget approved.', route: 'Sales, today' },
+      { tag: 'Hot', score: 81, quote: 'Three launch videos, two weeks. Budget not discussed yet.', route: 'Sales, today' },
       { tag: 'Nurture', score: 38, quote: 'Still choosing a product. No timeline yet.', route: 'Email guide' },
       { tag: 'Client', score: 0, quote: 'Revision request on the last cut.', route: 'Project owner' }
     ]
@@ -216,7 +220,7 @@
     q: 'You are calling after hours. What do you need?', choices: ['Book a visit', 'Ask about rates', 'Talk to a person'],
     out: [
       [['Caller', '“Hi, can I come in on Thursday?”'], ['AI', '“Of course. Morning or afternoon works better for you?”'], ['Then', 'Collect a preferred time and contact details. Wait for calendar confirmation before promising a slot.']],
-      [['Caller', '“How much is a product shoot?”'], ['AI', '“Happy to help. Which service are you interested in?”'], ['Then', 'Look up approved pricing. If the service needs a custom quote, request a callback.']],
+      [['Caller', '“How much is a product shoot?”'], ['AI', '“Product shoots are quoted per set, after a free audit of your current photos. Want a callback tomorrow to price yours?”'], ['Then', 'Share only published starting prices. Anything custom becomes a callback, never an invented number.']],
       [['Caller', '“I would rather talk to someone.”'], ['AI', '“Our team is offline right now. Would you like a callback first thing tomorrow?”'], ['Then', 'If the caller agrees, collect their number and preferred time for a human follow-up.']]
     ],
     vis: ['Booking · 9:42 PM', 'Pricing lookup · 10:15 PM', 'Callback queued · 11:03 PM']
@@ -307,7 +311,7 @@
         $('#callState').textContent = 'Incoming call · tap to answer';
         box.replaceChildren();
         const p = document.createElement('p'); p.style.opacity = 1; p.style.animation = 'none';
-        p.textContent = 'Tap the green button to hear how the AI receptionist handles it.';
+        p.textContent = 'Tap the call button to hear how the AI receptionist handles it.';
         p.style.color = 'rgba(239,230,216,.55)';
         box.append(p);
       };
@@ -421,7 +425,7 @@
 
   /* ---------- process: autoplay steps ---------- */
   const FLOW = [
-    ['Free audit', 'A three-point review of your ad, landing page and follow-up. The few changes that matter most, in plain words.', ['3 to 5 fixes', 'Loom walkthrough', '48 hours']],
+    ['Free audit', 'A review of your ad, landing page and follow-up, with the 3 to 5 changes that matter most, in plain words.', ['3 to 5 fixes', 'Loom walkthrough', '48 hours']],
     ['Brief', 'Your reviews, competitors and best sellers become hooks, scripts and a clear list of what to build first.', ['Hook bank', 'Scripts', 'Shot list']],
     ['Build', 'AI handles volume. We handle taste, accuracy and claims. You approve everything on one shared board.', ['Statics', 'UGC style video', 'Product pages']],
     ['Improve', 'Each month we keep what worked, retire what did not and build the next batch around the winners.', ['Creative report', 'New variants', 'Monthly call']]
@@ -524,3 +528,8 @@
 
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();
+
+document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => {
+  const f = document.getElementById('planField'); if (f) f.value = a.dataset.plan;
+  const h = document.querySelector('.form__head h3'); if (h) h.textContent = 'Free audit + ' + a.dataset.plan;
+}));

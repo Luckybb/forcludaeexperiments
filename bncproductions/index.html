@@ -55,11 +55,11 @@
       <canvas id="knot" data-cursor="Reshape" aria-label="Interactive line sculpture, click to reshape"></canvas>
       <div class="wrap hero__in">
         <p class="label"><b class="dot"></b>AI creative &amp; automation studio</p>
-        <h1 id="hero-h" class="hero__h"><span class="ln"><span>From first</span></span><span class="ln"><span>look to</span></span><span class="ln"><span><em>first call.</em></span></span></h1>
-        <p class="hero__sub">We make ads people stop for, find leads worth calling and build AI receptionists that answer when you can't.</p>
+        <h1 id="hero-h" class="hero__h"><span class="ln"><span>Creative that</span></span><span class="ln"><span>sells. AI that</span></span><span class="ln"><span><em>follows up.</em></span></span></h1>
+        <p class="hero__sub">We create product visuals, video ads and websites that attract customers, then build AI that qualifies leads and answers calls around the clock.</p>
         <div class="hero__ctas">
-          <a class="pill pill--lime magnet" href="#demo">Try the demos <i>↘</i></a>
-          <a class="pill pill--ghost magnet" href="#audit">Free audit <i>↗</i></a>
+          <a class="pill pill--lime magnet" href="#audit">Get my free audit <i>↗</i></a>
+          <a class="pill pill--ghost magnet" href="#demo">Explore live demos <i>↘</i></a>
         </div>
       </div>
       <div class="wrap hero__bar">
@@ -337,12 +337,12 @@
         </div>
         <div class="sprint reveal">
           <div><span class="mono">Start here</span><h3>7 day creative sprint</h3><p>5 fresh ad variants (static and motion) plus one product page hero redesign for your best seller.</p></div>
-          <div class="sprint__price"><b>$490</b><span>one time, credited to month one</span><a class="pill pill--lime magnet" href="#audit">Start a sprint <i>↗</i></a></div>
+          <div class="sprint__price"><b>$490</b><span>one time, credited to month one</span><a class="pill pill--lime magnet" href="#audit" data-plan="7 day sprint ($490)">Start a sprint <i>↗</i></a></div>
         </div>
         <div class="plans" id="plans">
-          <article class="plan" data-max="12"><h3>Starter</h3><p class="plan__price"><b>$1,500</b>/mo</p><p class="plan__for">Testing paid social for the first time.</p><ul><li>12 ad assets a month</li><li>AI lifestyle product scenes</li><li>3 hook variations</li><li>1 product page audit</li></ul><a class="pill pill--line" href="#audit">Get started <i>↗</i></a></article>
-          <article class="plan" data-max="25"><span class="plan__tag mono">Most popular</span><h3>Growth</h3><p class="plan__price"><b>$2,500</b>/mo</p><p class="plan__for">Spending on ads and ready to test weekly.</p><ul><li>25 ad assets a month</li><li>6 short form video ads</li><li>2 product page redesigns</li><li>Biweekly strategy call</li><li>48 to 72 hour delivery</li></ul><a class="pill pill--line" href="#audit">Get started <i>↗</i></a></article>
-          <article class="plan" data-max="999"><h3>Scale</h3><p class="plan__price"><b>$4,000</b>/mo</p><p class="plan__for">Ads, PDPs and Amazon in one place.</p><ul><li>45+ assets incl. 12 videos</li><li>30 product scene SKUs</li><li>Amazon A+ or store updates</li><li>Weekly strategy and CRO</li></ul><a class="pill pill--line" href="#audit">Get started <i>↗</i></a></article>
+          <article class="plan" data-max="12"><h3>Starter</h3><p class="plan__price"><b>$1,500</b>/mo</p><p class="plan__for">Testing paid social for the first time.</p><ul><li>12 ad assets a month</li><li>AI lifestyle product scenes</li><li>3 hook variations</li><li>1 product page audit</li></ul><a class="pill pill--line" href="#audit" data-plan="Starter plan">Get started <i>↗</i></a></article>
+          <article class="plan" data-max="25"><span class="plan__tag mono">Most popular</span><h3>Growth</h3><p class="plan__price"><b>$2,500</b>/mo</p><p class="plan__for">Spending on ads and ready to test weekly.</p><ul><li>25 ad assets a month</li><li>6 short form video ads</li><li>2 product page redesigns</li><li>Biweekly strategy call</li><li>48 to 72 hour delivery</li></ul><a class="pill pill--line" href="#audit" data-plan="Growth plan">Get started <i>↗</i></a></article>
+          <article class="plan" data-max="999"><h3>Scale</h3><p class="plan__price"><b>$4,000</b>/mo</p><p class="plan__for">Ads, PDPs and Amazon in one place.</p><ul><li>45+ assets incl. 12 videos</li><li>30 product scene SKUs</li><li>Amazon A+ or store updates</li><li>Weekly strategy and CRO</li></ul><a class="pill pill--line" href="#audit" data-plan="Scale plan">Get started <i>↗</i></a></article>
         </div>
         <p class="fine">Lead generation and AI receptionists are quoted per project after the free audit.</p>
       </div>
@@ -369,17 +369,17 @@
           <p class="label">08 / BNC Productions</p>
           <h2 id="cta-h" class="big">Where do leads <em>drop off?</em></h2>
           <p class="cta__p">Led by Burhan Nazir in Pakistan, our independent studio works with brands and service businesses worldwide.</p>
-          <p class="cta__p">Share your website for a free three-point review of your ad, landing page and follow-up process.</p>
+          <p class="cta__p">Share your website for a free audit of your ad, landing page and follow-up. You get the 3 to 5 things we would fix first.</p>
           <div class="cta__links"><a href="mailto:hello@bncproductions.com">hello@bncproductions.com</a></div>
         </div>
         <form class="form" id="auditForm" name="creative-audit" method="POST" data-netlify="true" netlify-honeypot="_honey" action="/thanks.html">
           <input type="hidden" name="form-name" value="creative-audit" />
-          <p class="hp"><label>Leave empty <input name="_honey" /></label></p>
-          <div class="form__head"><h3>Free three-point audit</h3><span class="mono" id="formStep">0 / 3</span></div>
+          <p class="hp" aria-hidden="true"><label>Leave empty <input name="_honey" tabindex="-1" autocomplete="off" /></label></p><input type="hidden" name="plan" id="planField" value="" />
+          <div class="form__head"><h3>Free audit</h3><span class="mono" id="formStep">0 / 3</span></div>
           <div class="form__bar"><i id="formBar"></i></div>
           <label class="f"><span>Your name</span><input name="name" required autocomplete="name" maxlength="90" /></label>
           <label class="f"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
-          <label class="f"><span>Website link</span><input name="website" required placeholder="https://" maxlength="350" /></label>
+          <label class="f"><span>Website link</span><input name="website" required placeholder="yourstore.com" maxlength="350" inputmode="url" pattern="\s*(https?:\/\/)?([^\s.\/]+\.)+[a-zA-Z]{2,}(\/\S*)?\s*" title="Enter a website address, for example yourstore.com" /></label>
           <fieldset class="chips chips--form">
             <legend>What do you need?</legend>
             <label><input type="checkbox" name="need" value="Ad creatives" /><span>Ad creatives</span></label>
