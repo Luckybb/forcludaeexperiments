@@ -4,7 +4,6 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { writeSitemap } from './sitemap.mjs';
 
 const SITE = 'https://www.bncproductions.com';
-const WA = 'https://wa.me/17473364515';
 const home = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 const svgDefs = home.slice(home.indexOf('<!-- Reusable product renders'), home.indexOf('<!-- NAV -->'));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -197,7 +196,7 @@ function shell({ base, title, desc, url, schema, body, ogType = 'website' }) {
   <meta name="description" content="${esc(desc)}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${url}" />
-  <meta name="theme-color" content="#0d0e0b" />
+  <meta name="theme-color" content="#1b1410" />
   <meta property="og:type" content="${ogType}" />
   <meta property="og:site_name" content="BNC Productions" />
   <meta property="og:url" content="${url}" />
@@ -231,7 +230,7 @@ ${body}
     <div class="ftr__wrap ftr__top">
       <a class="logo" href="${base}">BNC<span>PRODUCTIONS</span></a>
       <nav class="ftr__nav"><a href="${base}ai-product-photography/">Product imagery</a><a href="${base}performance-ad-creatives/">Ad creatives</a><a href="${base}ai-video-commercials/">AI video</a><a href="${base}amazon-a-plus-content/">Amazon A+</a><a href="${base}ecommerce-website-cro/">Web &amp; CRO</a><a href="${base}creative-subscription/">Subscription</a><a href="${base}blog/">Blog</a></nav>
-      <div class="ftr__contact"><a href="mailto:info@bncproductionz.com">info@bncproductionz.com</a><a href="https://wa.me/17473364515" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://www.linkedin.com/in/burhanbnc/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      <div class="ftr__contact"><a href="mailto:hello@bncproductions.com">hello@bncproductions.com</a></div>
     </div>
     <div class="ftr__word" id="ftrWord" aria-hidden="true">BNC<em>productions</em></div>
     <div class="ftr__wrap ftr__bot"><span>© <span id="yr">2026</span> BNC Productions</span><button class="totop" id="toTop">Back to top ↑</button><span>Independent studio, working worldwide</span></div>

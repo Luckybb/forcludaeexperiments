@@ -97,7 +97,7 @@
     const ctx = canvas.getContext('2d');
     const { cos, sin, PI } = Math;
     const SHAPES = [[2, 3, 0.36], [3, 2, 0.3], [2, 5, 0.26], [1, 4, 0.34]];
-    const PALS = [['rgba(212,255,63,.42)', 'rgba(70,90,255,.55)'], ['rgba(255,106,61,.5)', 'rgba(255,210,63,.42)'], ['rgba(238,235,227,.34)', 'rgba(125,140,255,.5)']];
+    const PALS = [['rgba(224,122,63,.42)', 'rgba(143,165,139,.55)'], ['rgba(255,106,61,.5)', 'rgba(255,210,63,.42)'], ['rgba(239,230,216,.34)', 'rgba(143,165,139,.5)']];
     let shape = 0, cur = { p: 2, q: 3, a: 0.36 }, pal = 0;
     let paused = reduce, time = 0, last = 0, dx = 0, dy = 0, tx = 0, ty = 0, spinV = 0, rot = 0, visible = true, drag = null;
     const lines = innerWidth < 700 ? 60 : 92, steps = innerWidth < 700 ? 220 : 320;
@@ -308,7 +308,7 @@
         box.replaceChildren();
         const p = document.createElement('p'); p.style.opacity = 1; p.style.animation = 'none';
         p.textContent = 'Tap the green button to hear how the AI receptionist handles it.';
-        p.style.color = 'rgba(238,235,227,.55)';
+        p.style.color = 'rgba(239,230,216,.55)';
         box.append(p);
       };
       chipRow(chips, CALLS.choices, 0, show); show(0);
@@ -388,7 +388,7 @@
     can.onclick = e => { if (!moved || !e.detail) spin(); };
     can.onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(idx + (e.key === 'ArrowLeft' ? -1 : 1)); } };
     $('#spinBtn').onclick = spin;
-    const INK = { '#ff6a1f': '#fbe6c8', '#3346ff': '#ff8a4c', '#d4ff3f': '#ff6a1f', '#0d0e0b': '#ff6a1f' };
+    const INK = { '#ff6a1f': '#fbe6c8', '#8fa58b': '#efe6d8', '#efe6d8': '#e07a3f', '#1b1410': '#ff6a1f' };
     $$('#flavors button').forEach(b => b.onclick = () => {
       const c = b.style.getPropertyValue('--c').trim();
       $('#pulp').style.setProperty('--pulp', c);
