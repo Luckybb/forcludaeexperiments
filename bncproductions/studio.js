@@ -537,7 +537,7 @@ document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click'
 (() => {
   const lb = document.getElementById('lb'); if (!lb) return;
   const img = document.getElementById('lbImg'), t = document.getElementById('lbT');
-  document.querySelectorAll('.case').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('button.case').forEach(c => c.addEventListener('click', () => {
     img.src = c.dataset.full; img.alt = c.dataset.title + ' full board'; t.textContent = c.dataset.title; lb.showModal(); lb.scrollTop = 0;
   }));
   lb.querySelector('.lb__x').onclick = () => lb.close();
