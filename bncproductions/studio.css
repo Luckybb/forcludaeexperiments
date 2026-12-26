@@ -518,3 +518,4 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .case:last-child .case__img{width:45%;flex:none;aspect-ratio:16/9}
 @media(max-width:900px){.case:last-child{grid-column:span 2}}
 @media(max-width:640px){.case:last-child{grid-column:auto;flex-direction:column}.case:last-child .case__img{width:100%;aspect-ratio:4/3}}
+.case__client{font-style:normal;display:inline-block;margin-right:8px;padding:2px 7px;border-radius:99px;background:var(--lime);color:var(--ink)}
