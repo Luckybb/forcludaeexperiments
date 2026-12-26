@@ -533,3 +533,13 @@ document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click'
   const f = document.getElementById('planField'); if (f) f.value = a.dataset.plan;
   const h = document.querySelector('.form__head h3'); if (h) h.textContent = 'Free audit + ' + a.dataset.plan;
 }));
+
+(() => {
+  const lb = document.getElementById('lb'); if (!lb) return;
+  const img = document.getElementById('lbImg'), t = document.getElementById('lbT');
+  document.querySelectorAll('.case').forEach(c => c.addEventListener('click', () => {
+    img.src = c.dataset.full; img.alt = c.dataset.title + ' full board'; t.textContent = c.dataset.title; lb.showModal(); lb.scrollTop = 0;
+  }));
+  lb.querySelector('.lb__x').onclick = () => lb.close();
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+})();
